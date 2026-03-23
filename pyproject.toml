@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcpmark"
+version = "0.1.0"
+description = "Benchmark framework for evaluating MCP server effectiveness"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+inspect = [
+    "inspect-ai>=0.3",
+    "anthropic>=0.40",
+]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[project.scripts]
+mcpmark = "mcpmark.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"mcpmark.suites" = ["**/*.yaml", "**/*.json"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

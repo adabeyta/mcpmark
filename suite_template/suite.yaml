@@ -1,0 +1,14 @@
+name: my_mcp_server
+description: Description of your MCP server
+
+mcp:
+  command: your-mcp-command
+  args: ["serve"]
+  env: {}
+
+tool_pattern: "mcp__my_mcp_server__*"
+
+tool_instruction: >
+  Use tools to get accurate answers.
+  You MUST produce a final text answer.
+  Do not end on a tool call.

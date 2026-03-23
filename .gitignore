@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.venv/
+results/
+logs/
+*.eval
+.env
+.mcp_config.json
+.empty_mcp.json

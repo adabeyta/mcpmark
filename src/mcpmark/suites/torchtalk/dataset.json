@@ -1,0 +1,146 @@
+[
+  {
+    "id": "trace_addmm",
+    "input": "What C++ functions implement torch.addmm? Show me the dispatch registrations and file locations.",
+    "target": "Dispatch registrations for addmm with C++ implementations and file paths",
+    "must_contain": ["addmm"],
+    "must_contain_any": ["native_functions.yaml", "LinearAlgebra", "Blas", "dispatch"],
+    "category": "trace",
+    "difficulty": "easy"
+  },
+  {
+    "id": "trace_matmul",
+    "input": "Trace the implementation of torch.matmul from Python down to C++. Show me the dispatch registrations.",
+    "target": "Dispatch registrations for matmul showing CPU and CUDA backends with file:line locations",
+    "must_contain": ["matmul"],
+    "must_contain_any": ["CompositeImplicitAutograd", "LinearAlgebra", "native_functions.yaml", "dispatch"],
+    "category": "trace",
+    "difficulty": "easy"
+  },
+  {
+    "id": "trace_softmax",
+    "input": "How is torch.softmax implemented? Show me the native_functions.yaml definition and the C++ dispatch chain.",
+    "target": "softmax entry from native_functions.yaml with dispatch to CPU and CUDA backends",
+    "must_contain": ["softmax"],
+    "must_contain_any": ["SoftMax.cu", "SoftMax.cpp", "native_functions.yaml", "dispatch"],
+    "category": "trace",
+    "difficulty": "easy"
+  },
+  {
+    "id": "search_conv_cuda",
+    "input": "Find all CUDA implementations of convolution operations in PyTorch. I need the C++ function names and file locations.",
+    "target": "Multiple convolution bindings with CUDA dispatch key and file paths in aten/src/ATen/native",
+    "must_contain": ["conv"],
+    "must_contain_any": ["DepthwiseConv", "Convolution.cpp", ".cu", "CUDA"],
+    "category": "search",
+    "difficulty": "easy"
+  },
+  {
+    "id": "search_norm",
+    "input": "What batch normalization and layer normalization implementations exist in PyTorch's C++ backend?",
+    "target": "Bindings for batch_norm and layer_norm with dispatch keys and C++ function names",
+    "must_contain": ["batch_norm"],
+    "must_contain_any": ["Normalization", "layer_norm", "BatchRulesNorm", ".cpp"],
+    "category": "search",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cuda_kernels_softmax",
+    "input": "What CUDA kernels are launched when computing softmax in PyTorch? Give me the kernel names and source files.",
+    "target": "CUDA kernel names containing softmax with .cu file paths",
+    "must_contain": ["SoftMax.cu"],
+    "must_contain_any": ["cunn_SoftMax", "cunn_SpatialSoftMax", "kernel"],
+    "category": "cuda_kernels",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cuda_kernels_gemm",
+    "input": "Find CUDA kernel launches related to matrix multiplication (GEMM) in PyTorch.",
+    "target": "CUDA kernels related to gemm or matmul with .cu file paths and caller information",
+    "must_contain_any": ["gemm", "GroupMM", "cuBLAS", "cublas", "Blas.cpp"],
+    "must_contain": [],
+    "category": "cuda_kernels",
+    "difficulty": "medium"
+  },
+  {
+    "id": "trace_module_linear",
+    "input": "Show me the full class hierarchy and methods of torch.nn.Linear. Where is it defined?",
+    "target": "torch.nn.modules.linear.Linear defined in torch/nn/modules/linear.py with forward method and Module base class",
+    "must_contain": ["linear.py", "forward"],
+    "must_contain_any": ["torch.nn.modules.linear.Linear", "nn.Linear", "reset_parameters"],
+    "category": "trace_module",
+    "difficulty": "easy"
+  },
+  {
+    "id": "trace_module_adam",
+    "input": "What methods does the Adam optimizer implement? Where is it defined in the PyTorch source?",
+    "target": "Adam optimizer with step method defined in torch/optim/adam.py",
+    "must_contain": ["adam.py", "step"],
+    "must_contain_any": ["torch.optim.adam.Adam", "_init_group", "optim"],
+    "category": "trace_module",
+    "difficulty": "easy"
+  },
+  {
+    "id": "list_modules_nn",
+    "input": "List all the neural network layer types available in torch.nn, grouped by category (layers, losses, containers).",
+    "target": "Grouped list with Layers (Conv2d, Linear, etc.), Loss Functions (CrossEntropyLoss, etc.), Containers (Sequential, etc.)",
+    "must_contain": ["Linear", "Conv2d"],
+    "must_contain_any": ["Sequential", "Loss", "Module"],
+    "category": "list_modules",
+    "difficulty": "easy"
+  },
+  {
+    "id": "find_tests_add",
+    "input": "Where are the tests for the torch.add operator? Show me test file paths, test class names, and test function names.",
+    "target": "Test functions and classes for add operator in test directory with file paths",
+    "must_contain": ["test_"],
+    "must_contain_any": ["test_add", "test_nn.py", "TestAddRelu", "test/"],
+    "category": "find_tests",
+    "difficulty": "medium"
+  },
+  {
+    "id": "find_tests_autograd",
+    "input": "Find tests related to PyTorch's autograd backward pass. What test files and test classes cover this?",
+    "target": "Test files and classes related to autograd/backward with file paths including test_autograd",
+    "must_contain": ["autograd"],
+    "must_contain_any": ["test_autograd", "TestAutograd", "test/"],
+    "category": "find_tests",
+    "difficulty": "medium"
+  },
+  {
+    "id": "cross_layer_linear",
+    "input": "Trace torch.nn.Linear end-to-end: from the Python module definition, through the functional call, to the ATen operator, to the CUDA kernel. Show every layer.",
+    "target": "Chain from torch.nn.Linear -> F.linear -> aten::linear -> CUDA dispatch with file locations at each layer",
+    "must_contain": ["linear.py"],
+    "must_contain_any": ["F.linear", "nn.Linear", "aten", "Convolution.cpp", "linear"],
+    "category": "cross_layer",
+    "difficulty": "hard"
+  },
+  {
+    "id": "cross_layer_conv2d",
+    "input": "I want to understand the full implementation stack of torch.nn.Conv2d. Start from the Python class, trace through to the C++ implementation and any CUDA kernels.",
+    "target": "Chain from torch.nn.Conv2d -> F.conv2d -> aten::conv2d -> conv dispatch -> CUDA kernels",
+    "must_contain": ["Conv2d"],
+    "must_contain_any": ["conv.py", "Convolution.cpp", "F.conv2d", "cuDNN", "cudnn"],
+    "category": "cross_layer",
+    "difficulty": "hard"
+  },
+  {
+    "id": "debugging_scenario",
+    "input": "I'm seeing a crash in torch.bmm on CUDA tensors. Help me find: 1) the C++ implementation for CUDA bmm, 2) any CUDA kernels it launches, 3) relevant test files I can look at.",
+    "target": "CUDA dispatch for bmm with file location, CUDA kernels, and test files containing bmm tests",
+    "must_contain": ["bmm"],
+    "must_contain_any": ["Blas.cpp", ".cu", "test_", "CUDA", "cuda"],
+    "category": "debugging",
+    "difficulty": "hard"
+  },
+  {
+    "id": "test_infrastructure",
+    "input": "What test utilities and helper functions does PyTorch provide for writing device-specific tests? How do I write a test that runs on both CPU and CUDA?",
+    "target": "common_device_type utilities with instantiate_device_type_tests, onlyCPU, onlyCUDA decorators",
+    "must_contain": ["instantiate_device_type_tests"],
+    "must_contain_any": ["common_device_type", "onlyCPU", "onlyCUDA", "common_utils"],
+    "category": "test_utils",
+    "difficulty": "medium"
+  }
+]

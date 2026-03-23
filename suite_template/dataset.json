@@ -1,0 +1,11 @@
+[
+  {
+    "id": "example_task",
+    "input": "Your question here",
+    "target": "Expected answer description",
+    "must_contain": ["required_term"],
+    "must_contain_any": ["option_a", "option_b"],
+    "category": "general",
+    "difficulty": "easy"
+  }
+]
